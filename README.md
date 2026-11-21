@@ -12,7 +12,7 @@ communication, authentication, and network microsegmentation.
 
 ## Key Objectives
 
-- Implement hybrid ECDH and ML-KEM key exchange.
+- Implementing a hybrid ECDH and ML-KEM key exchange.
 - Deploy a Kubernetes Zero-Trust architecture.
 - Implement hybrid post-quantum mTLS.
 - Configure every Envoy service mesh.

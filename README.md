@@ -15,7 +15,7 @@ communication, authentication, and network microsegmentation.
 - Implementing a hybrid ECDH and ML-KEM key exchange.
 - Deploy a Kubernetes Zero-Trust architecture.
 - Implement hybrid post-quantum mTLS.
-- Configure every Envoy service mesh.
+- Configure Envoy service mesh.
 - Integrate Open Policy Agent (OPA).
 - Implement centralized secrets management using Vault.
 - Develop automated key rotation.

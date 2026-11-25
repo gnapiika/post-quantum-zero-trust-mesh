@@ -19,7 +19,7 @@ communication, authentication, and network microsegmentation.
 - Integrate Open Policy Agent (OPA).
 - Implement centralized secrets management using Vault.
 - Develop an automated key rotation.
-- Build real-time security monitoring.
+- Build a real-time security monitoring.
 - Evaluate cryptographic handshake performance.
 
 ## Technology Stack

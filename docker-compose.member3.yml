@@ -1,0 +1,16 @@
+
+services:
+  opa:
+    image: openpolicyagent/opa:1.4.2
+    container_name: member3-opa
+    command:
+      - run
+      - --server
+      - --addr=0.0.0.0:8181
+      - --log-level=info
+      - /policies
+    ports:
+      - "127.0.0.1:8181:8181"
+    volumes:
+      - ./policy/rego:/policies:ro
+    restart: unless-stopped

@@ -43,3 +43,4 @@ Thumbs.db
 # Generated results
 reports/generated/
 
+.venv-member3/

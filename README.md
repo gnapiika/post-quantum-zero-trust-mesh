@@ -20,7 +20,7 @@ communication, authentication, and network microsegmentation.
 - Implement centralized secrets management using a Vault.
 - Develop an automated key rotation.
 - Building a real-time security monitoring.
-- Evaluate cryptographic handshake performance.
+- Evaluating cryptographic handshake performance.
 
 ## Technology Stack
 

@@ -5,7 +5,15 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import requests
-from flask import Flask, jsonify, request
+from flask import Flask, Response, jsonify, request
+from prometheus_client import CONTENT_TYPE_LATEST, Counter, generate_latest
+
+
+AUTHORIZATION_REQUESTS = Counter(
+    "member3_authorization_requests_total",
+    "Total number of authorization decisions made by Member 3",
+    ["decision"],
+)
 
 
 def create_app(test_config=None):
@@ -39,6 +47,13 @@ def create_app(test_config=None):
             "service": "member3-authorization-api",
         }), 200
 
+    @app.get("/metrics")
+    def metrics():
+        return Response(
+            generate_latest(),
+            mimetype=CONTENT_TYPE_LATEST,
+        )
+
     @app.post("/authorize")
     def authorize():
         data = request.get_json(silent=True)
@@ -68,7 +83,9 @@ def create_app(test_config=None):
             return jsonify({"error": "action is required"}), 400
 
         if not isinstance(service, str) or not service.strip():
-            return jsonify({"error": "resource.service is required"}), 400
+            return jsonify({
+                "error": "resource.service is required"
+            }), 400
 
         policy_input = {
             "subject": {
@@ -116,6 +133,10 @@ def create_app(test_config=None):
             }), 502
 
         decision = "ALLOW" if result else "DENY"
+
+        AUTHORIZATION_REQUESTS.labels(
+            decision=decision
+        ).inc()
 
         event = {
             "user": policy_input["subject"]["user"],

@@ -92,3 +92,14 @@ def test_invalid_request():
     })
 
     assert response.status_code == 400
+
+def test_metrics_endpoint():
+    app = create_app({"TESTING": True})
+    client = app.test_client()
+
+    response = client.get("/metrics")
+
+    assert response.status_code == 200
+    assert "member3_authorization_requests_total" in response.get_data(
+        as_text=True
+    )

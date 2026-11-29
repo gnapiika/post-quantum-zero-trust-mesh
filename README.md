@@ -18,7 +18,7 @@ communication, authentication, and network microsegmentation.
 - Configure Envoy service mesh.
 - Integrate Open Policy Agent (OPA).
 - Implement centralized secrets management using a Vault.
-- Develop an automated key rotation.
+- Developing an automated key rotation.
 - Building a real-time security monitoring.
 - Evaluating cryptographic handshake performance.
 

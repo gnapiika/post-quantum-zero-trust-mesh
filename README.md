@@ -6,7 +6,7 @@ An enterprise-level cybersecurity project implementing
 a hybrid Post-Quantum Cryptography (PQC) framework
 within a Zero-Trust Kubernetes cloud architecture.
 
-The system combines classical cryptography and
+The system combines multiple classical cryptography and
 post-quantum algorithms to provide secure service-to-service
 communication, authentication, and network microsegmentation.
 

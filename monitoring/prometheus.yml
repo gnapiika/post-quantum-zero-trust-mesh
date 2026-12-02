@@ -1,7 +1,8 @@
-
-
 global:
   scrape_interval: 15s
+
+rule_files:
+  - "authorization-alerts.yml"
 
 scrape_configs:
   - job_name: "member3-authorization-api"

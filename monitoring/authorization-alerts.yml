@@ -1,0 +1,11 @@
+groups:
+  - name: member3-authorization-alerts
+    rules:
+      - alert: HighAuthorizationDenials
+        expr: sum(rate(member3_authorization_requests_total{decision="DENY"}[5m])) > 0.2
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: High rate of authorization denials
+          description: The Member 3 authorization API is experiencing a high rate of denied requests.

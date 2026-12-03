@@ -72,3 +72,11 @@ Each member works on an individually assigned Git branch.
 Changes are integrated into the main branch through
 Pull Requests after review and testing.
 
+
+## Member 2 Weeks 1–2
+
+The Windows lab verifies hybrid key establishment, ECDSA and ML-DSA certificate
+issuance, and classical and hybrid TLS 1.3 mutual authentication. The guide covers
+setup, tests, measured handshake results, the viva demonstration and the
+outstanding team integration work.
+[Member 2 implementation and validation](docs/member2-week1-week2.md)

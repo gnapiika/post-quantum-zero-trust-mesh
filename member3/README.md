@@ -80,6 +80,16 @@ true for one minute before firing.
 The alert is designed to detect a sustained elevated rate of authorization
 denials.
 
+### AuthorizationAPIDown
+
+- Alert name: `AuthorizationAPIDown`
+- Severity: `critical`
+- Expression: `up{job="member3-authorization-api"} == 0`
+- Duration: 1 minute
+
+This alert detects when Prometheus is unable to scrape the Member 3
+authorization API for at least one minute.
+
 ## Demonstration and Verification
 
 A denied authorization request can be submitted to the API using:

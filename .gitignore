@@ -49,3 +49,4 @@ reports/generated/
 # Generated lab material, including OpenSSL extension files
 /certificates/*
 !/certificates/.gitkeep
+/.lab-tools/

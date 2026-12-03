@@ -16,6 +16,7 @@ env/
 .env
 .env.*
 !.env.example
+.vault-token
 
 # Certificates and private keys
 *.key
@@ -24,6 +25,8 @@ env/
 *.pfx
 *.crt
 *.csr
+*.srl
+*.keylog
 
 # Kubernetes
 *.kubeconfig
@@ -43,3 +46,6 @@ Thumbs.db
 # Generated results
 reports/generated/
 
+# Generated lab material, including OpenSSL extension files
+/certificates/*
+!/certificates/.gitkeep

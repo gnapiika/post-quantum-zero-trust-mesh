@@ -1,5 +1,10 @@
 # Member 2 — Weeks 1 and 2
 
+This records the initial ZIP-based verification. The original lab was subsequently
+transferred to the Git-connected checkout and pushed on the assigned branch.
+See the [final review guide](member2-final-review.md) for the current Git status,
+integration work and measurements.
+
 ## Status on 3 December 2026
 
 | Scope | Status | Evidence |

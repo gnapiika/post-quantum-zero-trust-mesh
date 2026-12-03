@@ -73,10 +73,20 @@ Changes are integrated into the main branch through
 Pull Requests after review and testing.
 
 
-## Member 2 Weeks 1–2
+## Member 2 final review
 
-The Windows lab verifies hybrid key establishment, ECDSA and ML-DSA certificate
-issuance, and classical and hybrid TLS 1.3 mutual authentication. The guide covers
-setup, tests, measured handshake results, the viva demonstration and the
-outstanding team integration work.
-[Member 2 implementation and validation](docs/member2-week1-week2.md)
+The Windows lab verifies hybrid key establishment, ECDSA and ML-DSA certificates,
+TLS 1.3 mutual authentication, certificate rotation, and Vault PKI signing and
+revocation. The final review guide covers the demonstration, benchmark evidence,
+and the Envoy and Kind integration still to be verified.
+
+Run the short demonstration from the checkout with Python 3.13 and native
+OpenSSL 3.5 or newer available.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/demo.ps1 -Short
+```
+
+- [Final review and viva guide](docs/member2-final-review.md)
+- [Week 1–2 implementation and benchmark baseline](docs/member2-week1-week2.md)
+- [Enterprise PQC migration roadmap](docs/migration-roadmap.md)

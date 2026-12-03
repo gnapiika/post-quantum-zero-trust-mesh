@@ -1,0 +1,61 @@
+# Loopback lab listener. Mount the server leaf and public CA at /certs, read-only.
+static_resources:
+  listeners:
+  - name: hybrid_mtls
+    address: {socket_address: {address: 127.0.0.1, port_value: 8443}}
+    filter_chains:
+    - transport_socket:
+        name: envoy.transport_sockets.tls
+        typed_config:
+          '@type': type.googleapis.com/envoy.extensions.transport_sockets.tls.v3.DownstreamTlsContext
+          require_client_certificate: true
+          disable_stateless_session_resumption: true
+          common_tls_context:
+            tls_params:
+              tls_minimum_protocol_version: TLSv1_3
+              tls_maximum_protocol_version: TLSv1_3
+              ecdh_curves: [X25519MLKEM768]
+            tls_certificates:
+            - certificate_chain: {filename: /certs/server.crt}
+              private_key: {filename: /certs/server.key}
+            validation_context:
+              trusted_ca: {filename: /certs/ca.crt}
+              match_typed_subject_alt_names:
+              - san_type: DNS
+                matcher: {exact: client.mesh.test}
+      filters:
+      - name: envoy.filters.network.http_connection_manager
+        typed_config:
+          '@type': type.googleapis.com/envoy.extensions.filters.network.http_connection_manager.v3.HttpConnectionManager
+          stat_prefix: member2_lab
+          access_log:
+          - name: envoy.access_loggers.stdout
+            typed_config:
+              '@type': type.googleapis.com/envoy.extensions.access_loggers.stream.v3.StdoutAccessLog
+              log_format:
+                text_format_source:
+                  inline_string: "member2 downstream group=%DOWNSTREAM_TLS_GROUP% status=%RESPONSE_CODE%\n"
+          route_config:
+            name: local
+            virtual_hosts:
+            - name: lab
+              domains: ['*']
+              routes:
+              - match: {path: /service}
+                route: {cluster: member2_lab_service}
+              - match: {prefix: /}
+                direct_response: {status: 200, body: {inline_string: 'hybrid mTLS lab'}}
+          http_filters:
+          - name: envoy.filters.http.router
+            typed_config:
+              '@type': type.googleapis.com/envoy.extensions.filters.http.router.v3.Router
+  clusters:
+  - name: member2_lab_service
+    type: STATIC
+    connect_timeout: 2s
+    load_assignment:
+      cluster_name: member2_lab_service
+      endpoints:
+      - lb_endpoints:
+        - endpoint:
+            address: {socket_address: {address: 127.0.0.1, port_value: 8080}}

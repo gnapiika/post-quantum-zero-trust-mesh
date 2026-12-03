@@ -1,0 +1,20 @@
+# Transport socket fragment for Member 1's upstream cluster, not a standalone bootstrap.
+transport_socket:
+  name: envoy.transport_sockets.tls
+  typed_config:
+    '@type': type.googleapis.com/envoy.extensions.transport_sockets.tls.v3.UpstreamTlsContext
+    sni: server.mesh.test
+    max_session_keys: 0
+    common_tls_context:
+      tls_params:
+        tls_minimum_protocol_version: TLSv1_3
+        tls_maximum_protocol_version: TLSv1_3
+        ecdh_curves: [X25519MLKEM768]
+      tls_certificates:
+      - certificate_chain: {filename: /certs/client.crt}
+        private_key: {filename: /certs/client.key}
+      validation_context:
+        trusted_ca: {filename: /certs/ca.crt}
+        match_typed_subject_alt_names:
+        - san_type: DNS
+          matcher: {exact: server.mesh.test}

@@ -13,3 +13,12 @@ groups:
         annotations:
           summary: High rate of authorization denials
           description: The Member 3 authorization API is experiencing a high rate of denied requests.
+
+      - alert: AuthorizationAPIDown
+        expr: up{job="member3-authorization-api"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: Authorization API is unavailable
+          description: Prometheus cannot scrape the Member 3 authorization API.

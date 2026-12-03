@@ -141,6 +141,7 @@ def main():
     parser.add_argument("--warmups", type=int, default=10, help="warm-up connections per group")
     parser.add_argument("--output", type=Path, help="JSON output path (CSV saved next to it by default)")
     parser.add_argument("--csv", type=Path, help="CSV output path")
+    parser.add_argument("--summary", action="store_true", help="show the verified counts and headline metrics")
     args = parser.parse_args()
     if args.samples < 1 or args.warmups < 0:
         parser.error("samples must be positive and warmups must be nonnegative")
@@ -155,13 +156,18 @@ def main():
     data = json.dumps(result, indent=2)
     if args.output:
         args.output.write_text(data + "\n", encoding="utf-8")
-    else:
+    elif not args.summary:
         print(data)
     if csv_path:
         save_csv(csv_path, result["results"])
-    if args.output:
+    if args.output or args.summary:
         for profile in result["results"]:
             print(f"{profile['group']}: {profile['successes']}/{profile['samples']} verified handshakes")
+            if args.summary and profile["successes"]:
+                stats = profile["statistics"]
+                latency, size = stats["handshake_ms"], stats["handshake_tls_bytes"]
+                print(f"  Mean {latency['mean']:.3f} ms | P95 {latency['p95']:.3f} ms | "
+                      f"{size['mean']:.0f} TLS bytes")
     return int(any(profile["failures"] for profile in result["results"]))
 
 

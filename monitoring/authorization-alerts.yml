@@ -1,8 +1,12 @@
+
 groups:
   - name: member3-authorization-alerts
     rules:
+      - record: member3:authorization_denials:rate5m
+        expr: sum(rate(member3_authorization_requests_total{decision="DENY"}[5m]))
+
       - alert: HighAuthorizationDenials
-        expr: sum(rate(member3_authorization_requests_total{decision="DENY"}[5m])) > 0.2
+        expr: member3:authorization_denials:rate5m > 0.2
         for: 1m
         labels:
           severity: warning

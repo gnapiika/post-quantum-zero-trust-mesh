@@ -1,0 +1,13 @@
+{
+    "generated_at": "2026-12-05T17:03:54.944901+00:00",
+    "alert_count": 1,
+    "alerts": [
+        {
+            "type": "REPEATED_ACCESS_DENIAL",
+            "user": "guest1",
+            "denied_attempts": 121,
+            "severity": "HIGH",
+            "message": "User guest1 has 121 denied access attempts"
+        }
+    ]
+}

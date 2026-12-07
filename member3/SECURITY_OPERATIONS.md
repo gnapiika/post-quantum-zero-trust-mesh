@@ -61,3 +61,24 @@ Run suspicious activity detection:
 ```bash
 PYTHONPATH="$PWD" python -m member3.security_alerts
 ```
+## Prometheus Audit Metrics
+
+The Member 3 authorization API exposes audit-derived Prometheus metrics
+through the `/metrics` endpoint.
+
+Implemented metrics:
+
+- `member3_audit_events_total`: Recorded authorization decisions grouped by decision.
+- `member3_suspicious_users`: Number of users exceeding the repeated-denial threshold.
+- `member3_audit_log_read_errors`: Indicates whether audit-log reading failed.
+- `member3_authorization_requests_total`: Authorization decisions processed by the API.
+
+Prometheus scrapes the authorization API every 15 seconds using the
+`member3-authorization-api` target.
+
+The integration was verified successfully:
+- Prometheus target status: UP
+- Audit-log read errors: 0
+- Recorded ALLOW decisions: 1
+- Recorded DENY decisions: 121
+- Suspicious users detected: 1

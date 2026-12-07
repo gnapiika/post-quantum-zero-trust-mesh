@@ -8,6 +8,8 @@ import requests
 from flask import Flask, Response, jsonify, request
 from prometheus_client import CONTENT_TYPE_LATEST, Counter, generate_latest
 
+from monitoring.audit_metrics import update_audit_metrics
+
 
 AUTHORIZATION_REQUESTS = Counter(
     "member3_authorization_requests_total",
@@ -26,6 +28,7 @@ def create_app(test_config=None):
             "monitoring/logs/security_events.jsonl",
         ),
         REQUEST_TIMEOUT=5,
+        ALERT_THRESHOLD=3,
     )
 
     if test_config:
@@ -49,6 +52,14 @@ def create_app(test_config=None):
 
     @app.get("/metrics")
     def metrics():
+        try:
+            update_audit_metrics(
+                app.config["AUDIT_LOG_PATH"],
+                threshold=app.config["ALERT_THRESHOLD"],
+            )
+        except (OSError, ValueError):
+            app.logger.exception("Unable to refresh audit metrics")
+
         return Response(
             generate_latest(),
             mimetype=CONTENT_TYPE_LATEST,
@@ -165,3 +176,4 @@ app = create_app()
 
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=5000, debug=False)
+

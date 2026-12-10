@@ -77,7 +77,7 @@ sum(rate(member3_authorization_requests_total{decision="DENY"}[5m])) > 0.2
 The alert uses a five-minute rate window and requires the condition to remain
 true for one minute before firing.
 
-The alert is designed to detect a sustained elevated rate of authorization
+The alert is designed to detect many sustained elevated rate of authorization
 denials.
 
 ### AuthorizationAPIDown

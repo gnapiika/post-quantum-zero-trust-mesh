@@ -17,7 +17,7 @@ communication, authentication, and network microsegmentation.
 - Implement hybrid post-quantum mTLS.
 - Configure Envoy service mesh.
 - Integrating Open Policy Agent (OPA).
-- Implement centralized secrets management using a Vault.
+- Implementing centralized secrets management using a Vault.
 - Develop an automated key rotation.
 - Building a real-time security monitoring.
 - Evaluating cryptographic handshake performance.

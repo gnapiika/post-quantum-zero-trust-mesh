@@ -70,5 +70,5 @@ communication, authentication, and network microsegmentation.
 
 Each member works on an individually assigned Git branch.
 Changes are integrated into the main branch through
-Pull Requests after review and testing.
+Pull Requests after reviewd and testing.
 

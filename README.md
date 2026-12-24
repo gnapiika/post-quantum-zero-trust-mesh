@@ -16,7 +16,7 @@ communication, authentication, and network microsegmentation.
 - Deploying a Kubernetes Zero-Trust architecture.
 - Implementing hybrid post-quantum mTLS.
 - Configuring Envoy service mesh.
-- Integrat Open Policy Agent (OPA).
+- Integrate Open Policy Agent (OPA).
 - Implement centralized secrets management using a Vault.
 - Develop an automated key rotation.
 - Build a real-time security monitoring.

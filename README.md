@@ -12,15 +12,15 @@ communication, authentication, and network microsegmentation.
 
 ## Key Objectives
 
-- Implementing a hybrid ECDH and ML-KEM key exchange.
-- Deploying a Kubernetes Zero-Trust architecture.
-- Implementing hybrid post-quantum mTLS.
+- Implement a hybrid ECDH and ML-KEM key exchange.
+- Deploy a Kubernetes Zero-Trust architecture.
+- Implement hybrid post-quantum mTLS.
 - Configure Envoy service mesh.
-- Integrating a Open Policy Agent (OPA).
+- Integrate a Open Policy Agent (OPA).
 - Implement centralized secrets management using a Vault.
-- Developing an automated key rotation.
-- Building a real-time security monitoring.
-- Evaluating cryptographic handshake performance.
+- Develop an automated key rotation.
+- Build a real-time security monitoring.
+- Evaluate cryptographic handshake performance.
 
 ## Technology Stack
 
